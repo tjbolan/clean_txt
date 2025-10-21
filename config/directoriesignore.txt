@@ -1,0 +1,23 @@
+# Directory ignore list for text cleaning script
+# One pattern per line
+# Comments are recognied by a '#' token at the start of a line
+#
+# Pattern types:
+#   - Simple names (no "/"): Matches any directory with that name
+#     Example: "config" matches any directory named "config"
+#   - Path patterns (with "/"): Matches specific relative paths
+#     Example: "legacy/temp" matches only that exact path
+#   - Wildcards (*): Supported in both simple and path patterns
+#     Example: "*_cleaned" or "tests/*"
+
+# Ignore the config directory itself (contains word list)
+config
+
+# Ignore any directory ending with _txt_cleaned (already processed)
+*_txt_cleaned
+
+# Matches directories ending with _txt_cleaned_ followed by digits (e.g., _txt_cleaned_2, _txt_cleaned_10)
+*_txt_cleaned_[0-9]*
+
+# Add more directories to ignore below as needed
+.venv
